@@ -1,6 +1,6 @@
 # What's New
 
-> **WatchTower:** DataServer can be configured with [WatchTower](https://github.com/JesusRomero77/FanControl.WatchTower), a program that configures the whole family of plugins. Its DataServer tab edits the same `DataServerConfig.xml` that the plugin reads.
+> **WatchTower:** DataServer can be configured with [WatchTower](https://github.com/JesusRomero77/FanControl.WatchTower), a program that configures the whole family of plugins. Its DataServer tab edits the same `DataServerConfig.xml` that the plugin reads, so DataServer 2.0.1 works with it without any change.
 
 ## 2.0.1
 
