@@ -2,6 +2,12 @@
 
 > **WatchTower:** DataServer can be configured with [WatchTower](https://github.com/JesusRomero77/FanControl.WatchTower), a program that configures the whole family of plugins. Its DataServer tab edits the same `DataServerConfig.xml` that the plugin reads.
 
+## 2.0.1
+
+- Compatibility with Fan Control V287. This version requires Fan Control V287 or later. Fan Control V287 changed how sensor values are sent to plugins, and DataServer 2.0 may stop serving values with it. For Fan Control V286 and earlier, keep using [DataServer 2.0](https://github.com/JesusRomero77/FanControl.DataServer/releases/tag/v2.0).
+- Elements whose value is reported as unavailable by Fan Control are now served without a value instead of with an invalid reading.
+- Nothing changes in the port, the password, the authentication or the format of `/profile` and `/readings`, so clients and plugins that work with 2.0 (including `DataServer-client.html` and FanControl.RemoteSensors 2.0) keep working without any change.
+
 ## 2.0
 
 - Version 2.0 is not compatible with 1.0 clients: `/profile` and `/readings` now require a password, so any program or page written for 1.0 (including the 1.0 `DataServer-client.html`) will receive 401 responses until it is updated. Plugins that read the data, such as FanControl.RemoteSensors, must also be version 2.0.
