@@ -15,6 +15,7 @@ The server is read-only: it never sends commands to FanControl or changes any fa
 
 ## Requirements
 
+- FanControl V287 or later installed (the .NET Framework 4.8 version). For FanControl V286 and earlier, use [DataServer 2.0](https://github.com/JesusRomero77/FanControl.DataServer/releases/tag/v2.0).
 - FanControl installed (the .NET Framework 4.8 version).
 
 ## Operation
