@@ -104,13 +104,19 @@ namespace FanControl.DataServer
         }
 
         // Busca en los datos del RPC el elemento con ese Identifier y devuelve su valor redondeado.
-        // Devuelve null si el RPC no lo incluye en esta lectura.
+        // Devuelve null si el RPC no lo incluye en esta lectura, o si lo incluye sin valor disponible
+        // (desde la V287 el valor viaja dentro de un SensorValue que puede venir vacío o sin HasValue).
         private static double? GetRPCValue(string identifier)
         {
             foreach (SensorMessage rpcElement in _rpcData)
-                if (rpcElement.Identifier == identifier)
-                    return Math.Round(rpcElement.Value, DecimalPlaces);
+            {
+                if (rpcElement.Identifier != identifier) continue;
 
+                if (rpcElement.Value == null || !rpcElement.Value.HasValue || float.IsNaN(rpcElement.Value.Value))
+                    return null;
+
+                return Math.Round(rpcElement.Value.Value, DecimalPlaces);
+            }
             return null;
         }
     }
